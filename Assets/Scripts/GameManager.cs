@@ -1,5 +1,3 @@
-// Đây là một "Service Controller" chạy ngoài Scene
-using UnityEngine;
 using VContainer.Unity;
 
 public class GameManager : IStartable, ITickable

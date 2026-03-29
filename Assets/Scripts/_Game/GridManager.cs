@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
 
-public class GridManager : MonoBehaviour
+public class GridManager : MonoBehaviour, IGrid
 {
     [Header("Grid Settings")]
     public int width = 8;
@@ -19,7 +19,6 @@ public class GridManager : MonoBehaviour
    
     private bool isProcessing = false;
 
-
     void Start()
     {
         InitializeGrid();
@@ -27,7 +26,6 @@ public class GridManager : MonoBehaviour
 
     void InitializeGrid()
     {
-        // tiles = new GameObject[width, height];
         _tiles = new Tile[width * height];
         print(width * height);
 
@@ -320,7 +318,7 @@ public class GridManager : MonoBehaviour
         return x >= 0 && x < width && y >= 0 && y < height;
     }
 
-    Tile GetTile(int x, int y)
+    public Tile GetTile(int x, int y)
     {
         if (!IsValid(x, y)) return null;
         return _tiles[GetIndex(x, y)];
@@ -336,4 +334,9 @@ public class GridManager : MonoBehaviour
         Tile tile = GetTile(x, y);
         return tile != null ? tile.type : -1;
     }
+
+    // Tile IGrid.GetTile(int x, int y)
+    // {
+    //     return GetTile(x, y);
+    // }
 }

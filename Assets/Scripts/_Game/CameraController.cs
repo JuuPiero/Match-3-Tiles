@@ -1,9 +1,10 @@
-// CameraController.cs
+using System;
 using UnityEngine;
 
 public class CameraController : MonoBehaviour
 {
     public GridManager gridManager;
+    // public MonoScript script;
     
     void Start()
     {
